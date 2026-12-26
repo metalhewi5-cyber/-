@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажёр устного счёта</title>
+    <style>
+        /* Базовые переменные темы */
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --card-soft: #162033;
+            --border: #334155;
+            --border-light: #475569;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --accent-soft: rgba(99, 102, 241, 0.16);
+            --emerald: #10b981;
+            --emerald-soft: rgba(16, 185, 129, 0.14);
+            --rose: #f43f5e;
+            --rose-soft: rgba(244, 63, 94, 0.14);
+            --amber: #f59e0b;
+            --amber-soft: rgba(245, 158, 11, 0.14);
+            --radius: 14px;
+            --radius-sm: 10px;
+            --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            min-height: 100%;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 16px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        /* Шапка приложения */
+        .app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            color: #a5b4fc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .brand-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Кнопки */
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+        }
+
+        button:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-tutor-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            color: #c7d2fe;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .btn-tutor-pill:hover {
+            background: rgba(99, 102, 241, 0.28);
+            border-color: var(--accent);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 12px;
+            background: var(--accent);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            padding: 12px 18px;
+            border-radius: 12px;
+            background: var(--card-soft);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #243248;
+            border-color: var(--border-light);
+        }
+
+        .btn-sm {
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Карточки */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+        }
+
+        .section-block {
+            margin-bottom: 22px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+        }
+
+        .link-btn {
+            font-size: 12px;
+            font-weight: 600;
+            color: #a5b4fc;
+        }
+
+        .link-btn:hover {
+            color: #c7d2fe;
+            text-decoration: underline;
+        }
+
+        /* Сетка уровней сложности */
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .chip {
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            background: var(--card-soft);
+            border: 1px solid var(--border);
+            text-align: left;
+            color: var(--text-muted);
+        }
+
+        .chip:hover {
+            border-color: var(--border-light);
+            color: var(--text);
+        }
+
+        .chip.active {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .chip-title {
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chip-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .chip-desc {
+            font-size: 12px;
+            margin-top: 4px;
+            color: var(--text-muted);
+        }
+
+        .chip.active .chip-desc {
+            color: #c7d2fe;
+        }
+
+        /* Операции */
+        .ops-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .op-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 13px;
+            border-radius: var(--radius-sm);
+            background: var(--card-soft);
+            border: 1px solid var(--border);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .op-chip:hover {
+            border-color: var(--border-light);
+            color: var(--text);
+        }
+
+        .op-chip.active {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: #e0e7ff;
+        }
+
+        .op-sym {
+            font-family: var(--font-mono);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .error-hint {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--rose);
+            font-weight: 500;
+        }
+
+        /* Режимы */
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .mode-chip {
+            padding: 10px 8px;
+            border-radius: var(--radius-sm);
+            background: var(--card-soft);
+            border: 1px solid var(--border);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .mode-chip:hover {
+            border-color: var(--border-light);
+            color: var(--text);
+        }
+
+        .mode-chip.active {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        /* Переключатели */
+        .toggles-box {
+            background: var(--card-soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .toggle-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .toggle-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .toggle-divider {
+            height: 1px;
+            background: var(--border);
+        }
+
+        .switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            background: #334155;
+            border-radius: 999px;
+            transition: background-color 0.2s ease;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            left: 3px;
+            top: 3px;
+            border-radius: 50%;
+            background: #f8fafc;
+            transition: transform 0.2s ease;
+        }
+
+        .switch input:checked + .slider {
+            background: var(--accent);
+        }
+
+        .switch input:checked + .slider::before {
+            transform: translateX(20px);
+        }
+
+        /* Экран тренировки */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .stat-pill {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .stat-val {
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: var(--card);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.25s ease, background-color 0.2s ease;
+        }
+
+        .quiz-card {
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .quiz-card.state-correct {
+            border-color: var(--emerald);
+            box-shadow: 0 0 0 2px var(--emerald-soft), 0 12px 32px rgba(0, 0, 0, 0.28);
+        }
+
+        .quiz-card.state-wrong {
+            border-color: var(--rose);
+            box-shadow: 0 0 0 2px var(--rose-soft), 0 12px 32px rgba(0, 0, 0, 0.28);
+        }
+
+        .quiz-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .op-badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 8px;
+            background: var(--card-soft);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        .btn-exit {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        .btn-exit:hover {
+            color: var(--rose);
+            background: var(--rose-soft);
+        }
+
+        .problem-wrap {
+            text-align: center;
+            margin: 24px 0 28px;
+        }
+
+        .problem-text {
+            font-family: var(--font-mono);
+            font-size: clamp(36px, 8vw, 56px);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            user-select: none;
+        }
+
+        .feedback-line {
+            min-height: 24px;
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .text-emerald { color: var(--emerald); }
+        .text-rose { color: var(--rose); }
+        .text-amber { color: var(--amber); }
+        .text-indigo { color: #a5b4fc; }
+
+        .answer-form {
+            display: flex;
+            gap: 10px;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .answer-input {
+            flex: 1;
+            min-width: 0;
+            padding: 13px 16px;
+            border-radius: 12px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            color: #ffffff;
+            font-family: var(--font-mono);
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        .answer-input:focus {
+            border-color: var(--accent);
+        }
+
+        .answer-input:disabled {
+            opacity: 0.55;
+        }
+
+        .btn-submit {
+            padding: 13px 22px;
+            border-radius: 12px;
+            background: var(--accent);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            background: var(--accent-hover);
+        }
+
+        .hint-enter {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-dim);
+            margin-top: 14px;
+        }
+
+        kbd {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: var(--card-soft);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        /* Карточка объяснения ошибки */
+        .feedback-card {
+            margin-top: 22px;
+            padding: 16px;
+            border-radius: 12px;
+            background: var(--card-soft);
+            border: 1px solid rgba(244, 63, 94, 0.45);
+        }
+
+        .fb-compare {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            font-family: var(--font-mono);
+            font-size: 14px;
+        }
+
+        .fb-wrong {
+            color: var(--rose);
+            text-decoration: line-through;
+            font-weight: 700;
+        }
+
+        .fb-correct {
+            color: var(--emerald);
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .fb-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--amber);
+            margin-bottom: 6px;
+        }
+
+        .fb-steps {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--text);
+            line-height: 1.55;
+            margin-bottom: 14px;
+        }
+
+        .fb-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .paused-badge {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--amber);
+        }
+
+        .fb-buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        .btn-ai-inline {
+            padding: 8px 12px;
+            border-radius: 9px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            color: #c7d2fe;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-ai-inline:hover {
+            background: rgba(99, 102, 241, 0.28);
+        }
+
+        .btn-next {
+            padding: 9px 16px;
+            border-radius: 9px;
+            background: var(--accent);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .btn-next:hover {
+            background: var(--accent-hover);
+        }
+
+        /* Экран результатов */
+        .res-header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .res-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .res-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .res-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .res-box {
+            background: var(--card-soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 10px;
+            text-align: center;
+        }
+
+        .res-box.span-2 {
+            grid-column: span 2;
+        }
+
+        .res-box-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .res-box-val {
+            font-family: var(--font-mono);
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .mistakes-wrap {
+            margin-bottom: 22px;
+        }
+
+        .mistakes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 280px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .mistake-item {
+            background: var(--card-soft);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .mistake-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: 14px;
+        }
+
+        .mistake-q {
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .mistake-bottom {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+
+        .perfect-banner {
+            margin-bottom: 22px;
+            padding: 14px;
+            border-radius: 12px;
+            background: var(--emerald-soft);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: var(--emerald);
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .res-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .res-actions > button {
+            flex: 1;
+        }
+
+        /* Выдвижная панель ИИ-репетитора */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.65);
+            z-index: 40;
+        }
+
+        .tutor-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: 100%;
+            max-width: 420px;
+            background: var(--card);
+            border-left: 1px solid var(--border);
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -12px 0 40px rgba(0, 0, 0, 0.45);
+            transform: translateX(100%);
+            transition: transform 0.25s ease-out;
+        }
+
+        .tutor-drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--card-soft);
+        }
+
+        .drawer-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .drawer-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .drawer-title {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .drawer-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .drawer-header-btns {
+            display: flex;
+            gap: 6px;
+        }
+
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .icon-btn:hover {
+            background: var(--border);
+            color: #ffffff;
+        }
+
+        .drawer-context {
+            padding: 10px 16px;
+            background: var(--accent-soft);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.3);
+            font-size: 12px;
+        }
+
+        .drawer-context-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+            color: #c7d2fe;
+            font-weight: 700;
+        }
+
+        .drawer-context-text {
+            font-family: var(--font-mono);
+            color: var(--text);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .msg {
+            max-width: 90%;
+            padding: 10px 13px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .msg-bot {
+            align-self: flex-start;
+            background: var(--card-soft);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-top-left-radius: 4px;
+        }
+
+        .msg-user {
+            align-self: flex-end;
+            background: var(--accent);
+            color: #ffffff;
+            border-top-right-radius: 4px;
+        }
+
+        .msg-error {
+            align-self: flex-start;
+            background: var(--rose-soft);
+            border: 1px solid rgba(244, 63, 94, 0.4);
+            color: #fda4af;
+            border-top-left-radius: 4px;
+        }
+
+        .quick-prompts {
+            padding: 10px 14px;
+            border-top: 1px solid var(--border);
+            background: var(--card-soft);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .quick-chip {
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .quick-chip:hover {
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .chat-form {
+            display: flex;
+            gap: 8px;
+            padding: 12px 14px;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+
+        .chat-input {
+            flex: 1;
+            min-width: 0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .chat-input:focus {
+            border-color: var(--accent);
+        }
+
+        .btn-send {
+            padding: 10px 16px;
+            border-radius: 10px;
+            background: var(--accent);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .btn-send:hover:not(:disabled) {
+            background: var(--accent-hover);
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 560px) {
+            .card {
+                padding: 18px;
+            }
+            .levels-grid {
+                grid-template-columns: 1fr;
+            }
+            .modes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .res-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .res-box.span-2 {
+                grid-column: span 2;
+            }
+            .answer-form {
+                flex-direction: column;
+            }
+            .res-actions {
+                flex-direction: column;
+            }
+            .fb-buttons {
+                margin-left: 0;
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <!-- Шапка -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon">∑</div>
+                <div>
+                    <div class="brand-title">Тренажёр устного счёта</div>
+                    <div class="brand-sub">Скорость и точность вычислений</div>
+                </div>
+            </div>
+            <button id="btn-open-tutor" type="button" class="btn-tutor-pill">
+                <span>✨</span>
+                <span>ИИ-репетитор</span>
+            </button>
+        </header>
+
+        <!-- ЭКРАН 1: СТАРТ (видим сразу при загрузке) -->
+        <section id="screen-start" class="card">
+            <div class="section-block">
+                <div class="section-header">
+                    <span class="section-label">Уровень сложности</span>
+                </div>
+                <div id="levels-grid" class="levels-grid"></div>
+            </div>
+
+            <div class="section-block">
+                <div class="section-header">
+                    <span class="section-label">Операции</span>
+                    <button id="btn-toggle-ops" type="button" class="link-btn">Выбрать все</button>
+                </div>
+                <div id="ops-grid" class="ops-grid"></div>
+                <div id="ops-error" class="error-hint hidden">Выберите хотя бы одну операцию.</div>
+            </div>
+
+            <div class="section-block">
+                <div class="section-header">
+                    <span class="section-label">Режим</span>
+                </div>
+                <div id="modes-grid" class="modes-grid"></div>
+            </div>
+
+            <div class="toggles-box">
+                <label class="toggle-row">
+                    <div>
+                        <div class="toggle-title">Показывать объяснение сразу при ошибке</div>
+                        <div class="toggle-sub">Пошаговый разбор после неверного ответа</div>
+                    </div>
+                    <span class="switch">
+                        <input id="toggle-explain" type="checkbox" checked>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <div class="toggle-divider"></div>
+                <label class="toggle-row">
+                    <div>
+                        <div class="toggle-title">Пауза на объяснение в Блице</div>
+                        <div class="toggle-sub">Останавливать таймер 60с на время чтения</div>
+                    </div>
+                    <span class="switch">
+                        <input id="toggle-blitz-pause" type="checkbox" checked>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+            </div>
+
+            <button id="btn-start" type="button" class="btn-primary">Начать тренировку →</button>
+        </section>
+
+        <!-- ЭКРАН 2: ТРЕНИРОВКА -->
+        <section id="screen-quiz" class="hidden">
+            <div class="stats-bar">
+                <div class="stat-pill">
+                    <div id="stat-progress-label" class="stat-label">Прогресс</div>
+                    <div id="stat-progress" class="stat-val">1/10</div>
+                </div>
+                <div class="stat-pill">
+                    <div class="stat-label">Счёт</div>
+                    <div id="stat-score" class="stat-val text-emerald">0</div>
+                </div>
+                <div class="stat-pill">
+                    <div class="stat-label">Серия</div>
+                    <div id="stat-streak" class="stat-val text-amber">0</div>
+                </div>
+                <div class="stat-pill">
+                    <div class="stat-label">Таймер</div>
+                    <div id="stat-q-timer" class="stat-val">0.0с</div>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div id="progress-bar" class="progress-fill"></div>
+            </div>
+
+            <div id="quiz-card" class="card quiz-card">
+                <div class="quiz-top">
+                    <span id="op-badge" class="op-badge">Умножение</span>
+                    <button id="btn-exit-menu" type="button" class="btn-exit">В меню ✕</button>
+                </div>
+
+                <div class="problem-wrap">
+                    <div id="problem-text" class="problem-text">12 × 8</div>
+                    <div id="feedback-line" class="feedback-line"></div>
+                </div>
+
+                <form id="answer-form" class="answer-form" novalidate>
+                    <input id="answer-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Ответ..." class="answer-input">
+                    <button id="btn-submit" type="submit" class="btn-submit">Ответить</button>
+                </form>
+
+                <!-- Карточка объяснения ошибки -->
+                <div id="feedback-card" class="feedback-card hidden">
+                    <div class="fb-compare">
+                        <span>Ваш ответ: <span id="fb-user-answer" class="fb-wrong">0</span></span>
+                        <span>Верно: <span id="fb-correct-answer" class="fb-correct">0</span></span>
+                    </div>
+                    <div class="fb-title">⚡ Как решить в уме</div>
+                    <div id="fb-steps" class="fb-steps"></div>
+                    <div class="fb-actions">
+                        <span id="fb-paused-badge" class="paused-badge hidden">⏸ Таймер на паузе</span>
+                        <div class="fb-buttons">
+                            <button id="btn-ask-ai-inline" type="button" class="btn-ai-inline">✨ Спросить ИИ-репетитора</button>
+                            <button id="btn-next" type="button" class="btn-next">Далее →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="hint-enter" class="hint-enter">Нажмите <kbd>Enter</kbd> для быстрой отправки</div>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 3: РЕЗУЛЬТАТЫ -->
+        <section id="screen-results" class="card hidden">
+            <div class="res-header">
+                <div class="res-title">Тренировка завершена!</div>
+                <div id="res-subtitle" class="res-sub">Уровень: Средний • Режим: 10 задач</div>
+            </div>
+
+            <div class="res-grid">
+                <div class="res-box">
+                    <div class="res-box-label">Решено</div>
+                    <div id="res-solved" class="res-box-val">10</div>
+                </div>
+                <div class="res-box">
+                    <div class="res-box-label">Точность</div>
+                    <div id="res-accuracy" class="res-box-val text-emerald">100%</div>
+                </div>
+                <div class="res-box">
+                    <div class="res-box-label">Лучшая серия</div>
+                    <div id="res-best-streak" class="res-box-val text-amber">10</div>
+                </div>
+                <div class="res-box">
+                    <div class="res-box-label">Общее время</div>
+                    <div id="res-total-time" class="res-box-val">0.0с</div>
+                </div>
+                <div class="res-box span-2">
+                    <div class="res-box-label">Среднее на задачу</div>
+                    <div id="res-avg-time" class="res-box-val text-indigo">0.00 сек</div>
+                </div>
+            </div>
+
+            <div id="mistakes-wrap" class="mistakes-wrap hidden">
+                <div class="section-header">
+                    <span class="section-label text-rose">Ошибки (<span id="mistakes-count">0</span>)</span>
+                </div>
+                <div id="mistakes-list" class="mistakes-list"></div>
+            </div>
+
+            <div id="perfect-banner" class="perfect-banner hidden">
+                Безупречно! Ни одной ошибки за всю тренировку 🎉
+            </div>
+
+            <div class="res-actions">
+                <button id="btn-retry" type="button" class="btn-primary">Ещё раз</button>
+                <button id="btn-to-menu" type="button" class="btn-secondary">В меню</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ВЫДВИЖНАЯ ПАНЕЛЬ ИИ-РЕПЕТИТОРА -->
+    <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+    <aside id="tutor-drawer" class="tutor-drawer" aria-hidden="true">
+        <div class="drawer-header">
+            <div class="drawer-title-wrap">
+                <div class="drawer-icon">✨</div>
+                <div>
+                    <div class="drawer-title">ИИ-репетитор</div>
+                    <div class="drawer-sub">Помощь по устному счёту</div>
+                </div>
+            </div>
+            <div class="drawer-header-btns">
+                <button id="btn-clear-chat" type="button" class="icon-btn" title="Очистить чат">🗑</button>
+                <button id="btn-close-drawer" type="button" class="icon-btn" title="Закрыть">✕</button>
+            </div>
+        </div>
+
+        <div id="drawer-context" class="drawer-context hidden">
+            <div class="drawer-context-top">
+                <span>Текущая ошибка:</span>
+                <button id="btn-clear-context" type="button" class="link-btn">Убрать</button>
+            </div>
+            <div id="drawer-context-text" class="drawer-context-text"></div>
+        </div>
+
+        <div id="chat-messages" class="chat-messages">
+            <div class="msg msg-bot">Привет! Спрашивай что угодно про объяснения ошибок, быстрые приёмы счёта в уме или проси похожие примеры.</div>
+        </div>
+
+        <div id="quick-prompts" class="quick-prompts">
+            <button type="button" class="quick-chip" data-prompt="Объясни ещё проще">Объясни ещё проще</button>
+            <button type="button" class="quick-chip" data-prompt="Покажи другой способ">Покажи другой способ</button>
+            <button type="button" class="quick-chip" data-prompt="Дай похожий пример">Дай похожий пример</button>
+        </div>
+
+        <form id="chat-form" class="chat-form" novalidate>
+            <input id="chat-input" type="text" autocomplete="off" placeholder="Задай вопрос..." class="chat-input">
+            <button id="btn-send-chat" type="submit" class="btn-send">Отпр.</button>
+        </form>
+    </aside>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // =========================================================
+            // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ (объявлены один раз)
+            // =========================================================
+            function randInt(min, max) {
+                return Math.floor(Math.random() * (max - min + 1)) + min;
+            }
+
+            function randChoice(arr) {
+                return arr[Math.floor(Math.random() * arr.length)];
+            }
+
+            function gcd(a, b) {
+                let x = Math.abs(a);
+                let y = Math.abs(b);
+                while (y !== 0) {
+                    const t = y;
+                    y = x % y;
+                    x = t;
+                }
+                return x || 1;
+            }
+
+            function parseAnswer(raw) {
+                if (typeof raw !== 'string') return NaN;
+                const clean = raw.replace(/\s+/g, '').replace(',', '.').trim();
+                if (clean === '' || clean === '-' || clean === '+') return NaN;
+                const val = Number(clean);
+                return Number.isFinite(val) ? val : NaN;
+            }
+
+            // =========================================================
+            // КОНФИГУРАЦИЯ
+            // =========================================================
+            const LEVELS = [
+                {
+                    id: '1',
+                    name: 'Лёгкий',
+                    desc: '1–20 +/−, 2–9 ×',
+                    addSub: [1, 20],
+                    mulDiv: [2, 9],
+                    sq: [2, 10],
+                    pctBase: [20, 200],
+                    pctList: [10, 25, 50],
+                    defaultOps: ['add', 'sub', 'mul']
+                },
+                {
+                    id: '2',
+                    name: 'Средний',
+                    desc: '10–100 +/−, 3–12 ×/÷',
+                    addSub: [10, 100],
+                    mulDiv: [3, 12],
+                    sq: [5, 18],
+                    pctBase: [40, 400],
+                    pctList: [10, 20, 25, 50, 75],
+                    defaultOps: ['add', 'sub', 'mul', 'div']
+                },
+                {
+                    id: '3',
+                    name: 'Сложный',
+                    desc: '50–500 +/−, 6–20 ×/÷, квадраты',
+                    addSub: [50, 500],
+                    mulDiv: [6, 20],
+                    sq: [11, 25],
+                    pctBase: [100, 800],
+                    pctList: [5, 10, 15, 20, 25, 30, 40, 75],
+                    defaultOps: ['add', 'sub', 'mul', 'div', 'sq']
+                },
+                {
+                    id: '4',
+                    name: 'Хардкор',
+                    desc: '100–1000 +/−, 11–30 ×/÷, x², √, %',
+                    addSub: [100, 1000],
+                    mulDiv: [11, 30],
+                    sq: [15, 40],
+                    pctBase: [200, 1200],
+                    pctList: [5, 12, 15, 20, 25, 35, 40, 60, 75, 80],
+                    defaultOps: ['add', 'sub', 'mul', 'div', 'sq', 'sqrt', 'pct']
+                }
+            ];
+
+            const OPERATIONS = [
+                { id: 'add',  sym: '+',  label: 'Сложение' },
+                { id: 'sub',  sym: '−',  label: 'Вычитание' },
+                { id: 'mul',  sym: '×',  label: 'Умножение' },
+                { id: 'div',  sym: '÷',  label: 'Деление' },
+                { id: 'sq',   sym: 'x²', label: 'Квадраты' },
+                { id: 'sqrt', sym: '√',  label: 'Корни' },
+                { id: 'pct',  sym: '%',  label: 'Проценты' }
+            ];
+
+            const MODES = [
+                { id: '10',      type: 'count', value: 10, label: '10 задач' },
+                { id: '20',      type: 'count', value: 20, label: '20 задач' },
+                { id: '30',      type: 'count', value: 30, label: '30 задач' },
+                { id: 'blitz60', type: 'blitz', value: 60, label: 'Блиц 60 сек' }
+            ];
+
+            // =========================================================
+            // СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+            // =========================================================
+            const state = {
+                levelId: '2',
+                selectedOps: new Set(['add', 'sub', 'mul', 'div']),
+                modeId: '10',
+                explainOnError: true,
+                pauseBlitzOnExplain: true,
+
+                isRunning: false,
+                acceptingInput: false,
+                waitingForNext: false,
+                currentProblem: null,
+                answered: 0,
+                correct: 0,
+                streak: 0,
+                bestStreak: 0,
+                mistakes: [],
+
+                sessionStart: 0,
+                questionStart: 0,
+                pausedTotal: 0,
+                pauseStart: 0,
+                timerId: null,
+                advanceTimeoutId: null,
+
+                drawerOpen: false,
+                pausedByDrawer: false,
+                tutorContext: null,
+                tutorHistory: [],
+                tutorLoading: false
+            };
+
+            // =========================================================
+            // DOM-ЭЛЕМЕНТЫ
+            // =========================================================
+            const el = {
+                screenStart: document.getElementById('screen-start'),
+                screenQuiz: document.getElementById('screen-quiz'),
+                screenResults: document.getElementById('screen-results'),
+
+                levelsGrid: document.getElementById('levels-grid'),
+                opsGrid: document.getElementById('ops-grid'),
+                opsError: document.getElementById('ops-error'),
+                btnToggleOps: document.getElementById('btn-toggle-ops'),
+                modesGrid: document.getElementById('modes-grid'),
+                toggleExplain: document.getElementById('toggle-explain'),
+                toggleBlitzPause: document.getElementById('toggle-blitz-pause'),
+                btnStart: document.getElementById('btn-start'),
+
+                statProgressLabel: document.getElementById('stat-progress-label'),
+                statProgress: document.getElementById('stat-progress'),
+                statScore: document.getElementById('stat-score'),
+                statStreak: document.getElementById('stat-streak'),
+                statQTimer: document.getElementById('stat-q-timer'),
+                progressBar: document.getElementById('progress-bar'),
+
+                quizCard: document.getElementById('quiz-card'),
+                opBadge: document.getElementById('op-badge'),
+                btnExitMenu: document.getElementById('btn-exit-menu'),
+                problemText: document.getElementById('problem-text'),
+                feedbackLine: document.getElementById('feedback-line'),
+                answerForm: document.getElementById('answer-form'),
+                answerInput: document.getElementById('answer-input'),
+                btnSubmit: document.getElementById('btn-submit'),
+                hintEnter: document.getElementById('hint-enter'),
+
+                feedbackCard: document.getElementById('feedback-card'),
+                fbUserAnswer: document.getElementById('fb-user-answer'),
+                fbCorrectAnswer: document.getElementById('fb-correct-answer'),
+                fbSteps: document.getElementById('fb-steps'),
+                fbPausedBadge: document.getElementById('fb-paused-badge'),
+                btnAskAiInline: document.getElementById('btn-ask-ai-inline'),
+                btnNext: document.getElementById('btn-next'),
+
+                resSubtitle: document.getElementById('res-subtitle'),
+                resSolved: document.getElementById('res-solved'),
+                resAccuracy: document.getElementById('res-accuracy'),
+                resBestStreak: document.getElementById('res-best-streak'),
+                resTotalTime: document.getElementById('res-total-time'),
+                resAvgTime: document.getElementById('res-avg-time'),
+                mistakesWrap: document.getElementById('mistakes-wrap'),
+                mistakesCount: document.getElementById('mistakes-count'),
+                mistakesList: document.getElementById('mistakes-list'),
+                perfectBanner: document.getElementById('perfect-banner'),
+                btnRetry: document.getElementById('btn-retry'),
+                btnToMenu: document.getElementById('btn-to-menu'),
+
+                btnOpenTutor: document.getElementById('btn-open-tutor'),
+                drawerBackdrop: document.getElementById('drawer-backdrop'),
+                tutorDrawer: document.getElementById('tutor-drawer'),
+                btnClearChat: document.getElementById('btn-clear-chat'),
+                btnCloseDrawer: document.getElementById('btn-close-drawer'),
+                drawerContext: document.getElementById('drawer-context'),
+                drawerContextText: document.getElementById('drawer-context-text'),
+                btnClearContext: document.getElementById('btn-clear-context'),
+                chatMessages: document.getElementById('chat-messages'),
+                quickPrompts: document.getElementById('quick-prompts'),
+                chatForm: document.getElementById('chat-form'),
+                chatInput: document.getElementById('chat-input'),
+                btnSendChat: document.getElementById('btn-send-chat')
+            };
+
+            // =========================================================
+            // ГЕНЕРАЦИЯ ОБЪЯСНЕНИЙ И ЗАДАЧ
+            // =========================================================
+            function buildExplanation(opId, params, answer) {
+                try {
+                    switch (opId) {
+                        case 'add': {
+                            const { a, b } = params;
+                            const bTens = Math.floor(b / 10) * 10;
+                            const bOnes = b % 10;
+                            if (bTens === 0 || bOnes === 0) return `${a} + ${b} = ${answer}`;
+                            const mid = a + bTens;
+                            return `${a} + ${bTens} = ${mid}; ${mid} + ${bOnes} = ${answer}`;
+                        }
+                        case 'sub': {
+                            const { a, b } = params;
+                            const bTens = Math.floor(b / 10) * 10;
+                            const bOnes = b % 10;
+                            if (bTens === 0 || bOnes === 0) return `${a} − ${b} = ${answer}`;
+                            const mid = a - bTens;
+                            return `${a} − ${bTens} = ${mid}; ${mid} − ${bOnes} = ${answer}`;
+                        }
+                        case 'mul': {
+                            const { a, b } = params;
+                            if (b >= 10 && b % 10 !== 0) {
+                                const bt = Math.floor(b / 10) * 10;
+                                const bo = b % 10;
+                                return `${a} × ${bt} + ${a} × ${bo} = ${a * bt} + ${a * bo} = ${answer}`;
+                            }
+                            if (a >= 10 && a % 10 !== 0) {
+                                const at = Math.floor(a / 10) * 10;
+                                const ao = a % 10;
+                                return `${at} × ${b} + ${ao} × ${b} = ${at * b} + ${ao * b} = ${answer}`;
+                            }
+                            return `${a} × ${b} = ${answer}`;
+                        }
+                        case 'div': {
+                            const { a, b } = params;
+                            if (answer >= 10 && answer % 10 !== 0) {
+                                const qt = Math.floor(answer / 10) * 10;
+                                const qo = answer % 10;
+                                const part = b * qt;
+                                const rem = a - part;
+                                return `${b} × ${qt} = ${part}, остаток ${rem}; ${rem} ÷ ${b} = ${qo} → ${qt} + ${qo} = ${answer}`;
+                            }
+                            return `Проверка: ${b} × ${answer} = ${a}, значит ${a} ÷ ${b} = ${answer}`;
+                        }
+                        case 'sq': {
+                            const { a } = params;
+                            const base = Math.round(a / 10) * 10;
+                            const diff = a - base;
+                            if (base === 0 || diff === 0) return `${a} × ${a} = ${answer}`;
+                            const sign = diff > 0 ? '+' : '−';
+                            const absD = Math.abs(diff);
+                            return `(${base} ${sign} ${absD})² = ${base * base} ${sign} ${2 * base * absD} + ${absD * absD} = ${answer}`;
+                        }
+                        case 'sqrt': {
+                            const { a } = params;
+                            return `Ищем число, квадрат которого равен ${a}: ${answer} × ${answer} = ${a}`;
+                        }
+                        case 'pct': {
+                            const { pct, base } = params;
+                            if (pct === 50) return `50% — половина: ${base} ÷ 2 = ${answer}`;
+                            if (pct === 25) return `25% — четверть: ${base} ÷ 4 = ${answer}`;
+                            if (pct === 10) return `10% = ${base} ÷ 10 = ${answer}`;
+                            if (pct % 10 === 0) return `10% от ${base} = ${base / 10}; умножаем на ${pct / 10} = ${answer}`;
+                            return `1% от ${base} = ${base / 100}; умножаем на ${pct} = ${answer}`;
+                        }
+                        default:
+                            return `Правильный ответ: ${answer}`;
+                    }
+                } catch (err) {
+                    return `Правильный ответ: ${answer}`;
+                }
+            }
+
+            function generateProblem() {
+                const level = LEVELS.find(l => l.id === state.levelId) || LEVELS[1];
+                const ops = Array.from(state.selectedOps);
+                const opId = randChoice(ops.length > 0 ? ops : ['add']);
+                const opMeta = OPERATIONS.find(o => o.id === opId) || OPERATIONS[0];
+
+                let text = '';
+                let answer = 0;
+                let params = {};
+
+                switch (opId) {
+                    case 'add': {
+                        const a = randInt(level.addSub[0], level.addSub[1]);
+                        const b = randInt(level.addSub[0], level.addSub[1]);
+                        text = `${a} + ${b}`;
+                        answer = a + b;
+                        params = { a, b };
+                        break;
+                    }
+                    case 'sub': {
+                        let a = randInt(level.addSub[0], level.addSub[1]);
+                        let b = randInt(level.addSub[0], level.addSub[1]);
+                        if (a < b) { const t = a; a = b; b = t; }
+                        text = `${a} − ${b}`;
+                        answer = a - b;
+                        params = { a, b };
+                        break;
+                    }
+                    case 'mul': {
+                        const a = randInt(level.mulDiv[0], level.mulDiv[1]);
+                        const b = randInt(level.mulDiv[0], level.mulDiv[1]);
+                        text = `${a} × ${b}`;
+                        answer = a * b;
+                        params = { a, b };
+                        break;
+                    }
+                    case 'div': {
+                        const b = randInt(level.mulDiv[0], level.mulDiv[1]);
+                        const q = randInt(level.mulDiv[0], level.mulDiv[1]);
+                        const a = b * q;
+                        text = `${a} ÷ ${b}`;
+                        answer = q;
+                        params = { a, b };
+                        break;
+                    }
+                    case 'sq': {
+                        const a = randInt(level.sq[0], level.sq[1]);
+                        text = `${a}²`;
+                        answer = a * a;
+                        params = { a };
+                        break;
+                    }
+                    case 'sqrt': {
+                        const q = randInt(level.sq[0], level.sq[1]);
+                        const a = q * q;
+                        text = `√${a}`;
+                        answer = q;
+                        params = { a };
+                        break;
+                    }
+                    case 'pct': {
+                        const pct = randChoice(level.pctList);
+                        const step = 100 / gcd(pct, 100);
+                        const minM = Math.max(1, Math.ceil(level.pctBase[0] / step));
+                        const maxM = Math.max(minM, Math.floor(level.pctBase[1] / step));
+                        const base = randInt(minM, maxM) * step;
+                        text = `${pct}% от ${base}`;
+                        answer = (pct * base) / 100;
+                        params = { pct, base };
+                        break;
+                    }
+                }
+
+                const explanation = buildExplanation(opId, params, answer);
+                return { text, answer, opLabel: opMeta.label, explanation };
+            }
+
+            // =========================================================
+            // ОТРИСОВКА ЭКРАНА НАСТРОЕК И ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ
+            // =========================================================
+            function renderSetup() {
+                el.levelsGrid.innerHTML = LEVELS.map(lvl => {
+                    const active = lvl.id === state.levelId;
+                    return `
+                        <button type="button" class="chip ${active ? 'active' : ''}" data-level="${lvl.id}">
+                            <div class="chip-title">
+                                <span>${lvl.id}. ${lvl.name}</span>
+                                ${active ? '<span class="chip-dot"></span>' : ''}
+                            </div>
+                            <div class="chip-desc">${lvl.desc}</div>
+                        </button>
+                    `;
+                }).join('');
+
+                el.opsGrid.innerHTML = OPERATIONS.map(op => {
+                    const active = state.selectedOps.has(op.id);
+                    return `
+                        <button type="button" class="op-chip ${active ? 'active' : ''}" data-op="${op.id}">
+                            <span class="op-sym">${op.sym}</span>
+                            <span>${op.label}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                el.btnToggleOps.textContent = state.selectedOps.size === OPERATIONS.length
+                    ? 'Сбросить к базовым'
+                    : 'Выбрать все';
+
+                el.modesGrid.innerHTML = MODES.map(m => {
+                    const active = m.id === state.modeId;
+                    return `
+                        <button type="button" class="mode-chip ${active ? 'active' : ''}" data-mode="${m.id}">
+                            ${m.type === 'blitz' ? '⚡ ' : ''}${m.label}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            function showScreen(name) {
+                el.screenStart.classList.toggle('hidden', name !== 'start');
+                el.screenQuiz.classList.toggle('hidden', name !== 'quiz');
+                el.screenResults.classList.toggle('hidden', name !== 'results');
+            }
+
+            function clearTimers() {
+                if (state.timerId !== null) {
+                    clearInterval(state.timerId);
+                    state.timerId = null;
+                }
+                if (state.advanceTimeoutId !== null) {
+                    clearTimeout(state.advanceTimeoutId);
+                    state.advanceTimeoutId = null;
+                }
+            }
+
+            // =========================================================
+            // ЛОГИКА ТРЕНИРОВКИ
+            // =========================================================
+            function startSession() {
+                if (state.selectedOps.size === 0) {
+                    el.opsError.classList.remove('hidden');
+                    return;
+                }
+                el.opsError.classList.add('hidden');
+                clearTimers();
+
+                const mode = MODES.find(m => m.id === state.modeId) || MODES[0];
+
+                state.isRunning = true;
+                state.acceptingInput = true;
+                state.waitingForNext = false;
+                state.answered = 0;
+                state.correct = 0;
+                state.streak = 0;
+                state.bestStreak = 0;
+                state.mistakes = [];
+                state.sessionStart = performance.now();
+                state.pausedTotal = 0;
+                state.pauseStart = 0;
+
+                el.statScore.textContent = '0';
+                el.statStreak.textContent = '0';
+                el.statProgressLabel.textContent = mode.type === 'blitz' ? 'Осталось' : 'Прогресс';
+                el.progressBar.style.backgroundColor = 'var(--accent)';
+
+                showScreen('quiz');
+                nextQuestion();
+
+                state.timerId = setInterval(updateTimers, 100);
+            }
+
+            function updateTimers() {
+                if (!state.isRunning) return;
+                const mode = MODES.find(m => m.id === state.modeId) || MODES[0];
+                const isPaused = state.drawerOpen || (state.waitingForNext && mode.type === 'blitz' && state.pauseBlitzOnExplain);
+
+                if (!state.waitingForNext && !state.drawerOpen) {
+                    const qSec = (performance.now() - state.questionStart) / 1000;
+                    el.statQTimer.textContent = `${qSec.toFixed(1)}с`;
+                }
+
+                if (mode.type === 'blitz' && !isPaused) {
+                    const elapsed = (performance.now() - state.sessionStart - state.pausedTotal) / 1000;
+                    const left = Math.max(0, mode.value - elapsed);
+                    el.statProgress.textContent = `${left.toFixed(1)}с`;
+                    el.progressBar.style.width = `${(left / mode.value) * 100}%`;
+
+                    if (left <= 10) {
+                        el.statProgress.classList.add('text-rose');
+                        el.progressBar.style.backgroundColor = 'var(--rose)';
+                    } else {
+                        el.statProgress.classList.remove('text-rose');
+                        el.progressBar.style.backgroundColor = 'var(--accent)';
+                    }
+
+                    if (left <= 0) {
+                        finishSession();
+                    }
+                }
+            }
+
+            function nextQuestion() {
+                if (!state.isRunning) return;
+                const mode = MODES.find(m => m.id === state.modeId) || MODES[0];
+
+                if (mode.type === 'count' && state.answered >= mode.value) {
+                    finishSession();
+                    return;
+                }
+
+                state.currentProblem = generateProblem();
+                state.questionStart = performance.now();
+                state.acceptingInput = true;
+                state.waitingForNext = false;
+
+                el.quizCard.classList.remove('state-correct', 'state-wrong');
+                el.feedbackCard.classList.add('hidden');
+                el.feedbackLine.textContent = '';
+                el.feedbackLine.className = 'feedback-line';
+                el.hintEnter.classList.remove('hidden');
+
+                el.opBadge.textContent = state.currentProblem.opLabel;
+                el.problemText.textContent = state.currentProblem.text;
+
+                if (mode.type === 'count') {
+                    el.statProgress.textContent = `${state.answered + 1}/${mode.value}`;
+                    el.statProgress.classList.remove('text-rose');
+                    el.progressBar.style.width = `${(state.answered / mode.value) * 100}%`;
+                }
+
+                el.answerInput.disabled = false;
+                el.btnSubmit.disabled = false;
+                el.answerInput.value = '';
+                el.answerInput.focus();
+            }
+
+            function resumeIfPaused() {
+                if (state.pauseStart > 0 && !state.drawerOpen) {
+                    state.pausedTotal += performance.now() - state.pauseStart;
+                    state.pauseStart = 0;
+                }
+            }
+
+            function proceedFromExplanation() {
+                if (!state.isRunning || !state.waitingForNext) return;
+                const mode = MODES.find(m => m.id === state.modeId) || MODES[0];
+                if (mode.type === 'blitz' && state.pauseBlitzOnExplain) {
+                    resumeIfPaused();
+                }
+                state.waitingForNext = false;
+                nextQuestion();
+            }
+
+            function handleAnswerSubmit(e) {
+                if (e) e.preventDefault();
+                if (!state.isRunning) return;
+
+                if (state.waitingForNext) {
+                    proceedFromExplanation();
+                    return;
+                }
+                if (!state.acceptingInput || !state.currentProblem) return;
+
+                const userVal = parseAnswer(el.answerInput.value);
+                if (Number.isNaN(userVal)) {
+                    el.answerInput.focus();
+                    return;
+                }
+
+                state.acceptingInput = false;
+                state.answered++;
+
+                const isCorrect = Math.abs(userVal - state.currentProblem.answer) < 1e-9;
+
+                if (isCorrect) {
+                    state.correct++;
+                    state.streak++;
+                    state.bestStreak = Math.max(state.bestStreak, state.streak);
+                    el.statScore.textContent = String(state.correct);
+                    el.statStreak.textContent = String(state.streak);
+
+                    el.quizCard.classList.add('state-correct');
+                    el.feedbackLine.textContent = '✓ Верно!';
+                    el.feedbackLine.className = 'feedback-line text-emerald';
+
+                    state.advanceTimeoutId = setTimeout(() => {
+                        if (state.isRunning) nextQuestion();
+                    }, 350);
+                } else {
+                    state.streak = 0;
+                    el.statStreak.textContent = '0';
+
+                    const mistakeObj = {
+                        question: state.currentProblem.text,
+                        userAnswer: userVal,
+                        correctAnswer: state.currentProblem.answer,
+                        explanation: state.currentProblem.explanation
+                    };
+                    state.mistakes.push(mistakeObj);
+
+                    el.quizCard.classList.add('state-wrong');
+
+                    if (state.explainOnError) {
+                        state.waitingForNext = true;
+                        el.answerInput.disabled = true;
+                        el.btnSubmit.disabled = true;
+                        el.hintEnter.classList.add('hidden');
+                        el.feedbackLine.textContent = '✗ Ошибка — разбор ниже';
+                        el.feedbackLine.className = 'feedback-line text-rose';
+
+                        el.fbUserAnswer.textContent = String(userVal);
+                        el.fbCorrectAnswer.textContent = String(mistakeObj.correctAnswer);
+                        el.fbSteps.textContent = mistakeObj.explanation;
+
+                        const mode = MODES.find(m => m.id === state.modeId) || MODES[0];
+                        if (mode.type === 'blitz' && state.pauseBlitzOnExplain) {
+                            if (state.pauseStart === 0) state.pauseStart = performance.now();
+                            el.fbPausedBadge.classList.remove('hidden');
+                        } else {
+                            el.fbPausedBadge.classList.add('hidden');
+                        }
+
+                        el.feedbackCard.classList.remove('hidden');
+                        el.btnNext.focus();
+                    } else {
+                        el.feedbackLine.textContent = `✗ Верный ответ: ${mistakeObj.correctAnswer}`;
+                        el.feedbackLine.className = 'feedback-line text-rose';
+                        state.advanceTimeoutId = setTimeout(() => {
+                            if (state.isRunning) nextQuestion();
+                        }, 900);
+                    }
+                }
+            }
+
+            function finishSession() {
+                state.isRunning = false;
+                state.waitingForNext = false;
+                clearTimers();
+
+                const totalTime = Math.max(0, (performance.now() - state.sessionStart - state.pausedTotal) / 1000);
+                const acc = state.answered > 0 ? Math.round((state.correct / state.answered) * 100) : 0;
+                const avg = state.answered > 0 ? totalTime / state.answered : 0;
+
+                const lvl = LEVELS.find(l => l.id === state.levelId) || LEVELS[1];
+                const mode = MODES.find(m => m.id === state.modeId) || MODES[0];
+
+                el.resSubtitle.textContent = `Уровень: ${lvl.name} • Режим: ${mode.label}`;
+                el.resSolved.textContent = String(state.answered);
+                el.resAccuracy.textContent = `${acc}%`;
+                el.resAccuracy.className = 'res-box-val ' + (acc >= 90 ? 'text-emerald' : acc >= 70 ? 'text-amber' : 'text-rose');
+                el.resBestStreak.textContent = String(state.bestStreak);
+                el.resTotalTime.textContent = `${totalTime.toFixed(1)}с`;
+                el.resAvgTime.textContent = `${avg.toFixed(2)} сек`;
+
+                if (state.mistakes.length > 0) {
+                    el.mistakesWrap.classList.remove('hidden');
+                    el.perfectBanner.classList.add('hidden');
+                    el.mistakesCount.textContent = String(state.mistakes.length);
+                    el.mistakesList.innerHTML = state.mistakes.map((m, idx) => `
+                        <div class="mistake-item">
+                            <div class="mistake-top">
+                                <span class="mistake-q">${m.question}</span>
+                                <span>
+                                    <span class="fb-wrong">${m.userAnswer}</span>
+                                    <span style="color:var(--text-dim);margin:0 4px;">→</span>
+                                    <span class="text-emerald" style="font-weight:700;">${m.correctAnswer}</span>
+                                </span>
+                            </div>
+                            <div class="mistake-bottom">
+                                <span>⚡ ${m.explanation}</span>
+                                <button type="button" class="btn-ai-inline" data-ask-mistake="${idx}" style="white-space:nowrap;">✨ Спросить ИИ</button>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    el.mistakesWrap.classList.add('hidden');
+                    el.perfectBanner.classList.toggle('hidden', state.answered === 0);
+                }
+
+                showScreen('results');
+            }
+
+            // =========================================================
+            // ИИ-РЕПЕТИТОР (с таймаутом AbortController)
+            // =========================================================
+            function cleanAiText(text) {
+                if (typeof text !== 'string') return '';
+                let s = text;
+
+                // Заменяем LaTeX-дроби \frac{a}{b} -> (a ÷ b)
+                s = s.replace(/\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, '($1 ÷ $2)');
+                // Заменяем LaTeX-корни \sqrt{x} -> √(x)
+                s = s.replace(/\\sqrt\s*\{([^{}]+)\}/g, '√($1)');
+
+                // Заменяем основные LaTeX-операторы на простые символы
+                s = s
+                    .replace(/\\times|\\cdot/g, '×')
+                    .replace(/\\div/g, '÷')
+                    .replace(/\\approx/g, '≈')
+                    .replace(/\\le(?:q)?/g, '≤')
+                    .replace(/\\ge(?:q)?/g, '≥')
+                    .replace(/\\ne(?:q)?/g, '≠');
+
+                // Убираем разделители LaTeX
+                s = s
+                    .replace(/\$\$/g, '')
+                    .replace(/\$/g, '')
+                    .replace(/\\\[|\\\]/g, '')
+                    .replace(/\\\(|\\\)/g, '');
+
+                // Убираем Markdown-разметку: жирный/курсив, бэктики, заголовки (#)
+                s = s
+                    .replace(/\*\*/g, '')
+                    .replace(/__/g, '')
+                    .replace(/`/g, '')
+                    .replace(/^\s*#{1,6}\s+/gm, '');
+
+                // Убираем лишние пустые строки (оставляем максимум одну пустую строку между абзацами)
+                s = s.replace(/\r\n/g, '\n');
+                s = s.replace(/\n{3,}/g, '\n\n');
+
+                return s.trim();
+            }
+
+            function appendChatMsg(role, text, isError = false) {
+                const div = document.createElement('div');
+                div.className = role === 'user' ? 'msg msg-user' : (isError ? 'msg msg-error' : 'msg msg-bot');
+                div.textContent = text;
+                el.chatMessages.appendChild(div);
+                el.chatMessages.scrollTop = el.chatMessages.scrollHeight;
+                return div;
+            }
+
+            function setTutorContext(ctx) {
+                state.tutorContext = ctx;
+                if (ctx) {
+                    el.drawerContextText.textContent = `${ctx.question} = ${ctx.correctAnswer} (ваш ответ: ${ctx.userAnswer})`;
+                    el.drawerContext.classList.remove('hidden');
+                } else {
+                    el.drawerContext.classList.add('hidden');
+                }
+            }
+
+            function openDrawer(ctx = null) {
+                if (ctx) setTutorContext(ctx);
+                if (!state.drawerOpen) {
+                    state.drawerOpen = true;
+                    const mode = MODES.find(m => m.id === state.modeId) || MODES[0];
+                    if (state.isRunning && mode.type === 'blitz' && state.pauseStart === 0) {
+                        state.pauseStart = performance.now();
+                        state.pausedByDrawer = true;
+                    }
+                }
+                el.drawerBackdrop.classList.remove('hidden');
+                el.tutorDrawer.classList.add('open');
+                el.tutorDrawer.setAttribute('aria-hidden', 'false');
+                el.chatInput.focus();
+            }
+
+            function closeDrawer() {
+                if (!state.drawerOpen) return;
+                state.drawerOpen = false;
+                el.drawerBackdrop.classList.add('hidden');
+                el.tutorDrawer.classList.remove('open');
+                el.tutorDrawer.setAttribute('aria-hidden', 'true');
+
+                if (state.pausedByDrawer) {
+                    state.pausedByDrawer = false;
+                    if (!state.waitingForNext && state.pauseStart > 0) {
+                        state.pausedTotal += performance.now() - state.pauseStart;
+                        state.pauseStart = 0;
+                    }
+                }
+            }
+
+            async function sendTutorMessage(rawText) {
+                const text = rawText.trim();
+                if (!text || state.tutorLoading) return;
+
+                state.tutorLoading = true;
+                el.btnSendChat.disabled = true;
+                el.chatInput.value = '';
+                appendChatMsg('user', text);
+
+                const loadingNode = appendChatMsg('model', 'Думаю...');
+
+                let contextPrefix = '';
+                if (state.tutorContext && state.tutorHistory.length === 0) {
+                    contextPrefix = `Контекст ошибки ученика:\nПример: ${state.tutorContext.question}\nОтвет ученика: ${state.tutorContext.userAnswer}\nПравильный ответ: ${state.tutorContext.correctAnswer}\nОбъяснение: ${state.tutorContext.explanation}\n\n`;
+                }
+
+                state.tutorHistory.push({ role: 'user', parts: [{ text: contextPrefix + text }] });
+
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+                try {
+                    const apiKey = "";
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                    const payload = {
+                        contents: state.tutorHistory,
+                        systemInstruction: {
+                            parts: [{
+                                text: "Ты дружелюбный ИИ-репетитор по устному счёту. Отвечай максимально понятно, просто и дружелюбно только на русском языке. СТРОГО ЗАПРЕЩЕНО использовать LaTeX (никаких $, $$, \\times, \\div, \\frac, \\sqrt, \\{, \\}) и Markdown-разметку (никаких **, __, #, ```). Используй только обычный текст и простые понятные символы: ×, ÷, =, +, -, √, ², %. Объясняй короткими шагами, каждый шаг с новой строки."
+                            }]
+                        }
+                    };
+
+                    const res = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload),
+                        signal: controller.signal
+                    });
+
+                    clearTimeout(timeoutId);
+
+                    if (!res.ok) {
+                        throw new Error(`HTTP ${res.status}`);
+                    }
+
+                    const data = await res.json();
+                    const rawReply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Не удалось получить ответ.';
+                    const reply = cleanAiText(rawReply);
+                    loadingNode.remove();
+                    appendChatMsg('model', reply);
+                    state.tutorHistory.push({ role: 'model', parts: [{ text: reply }] });
+                } catch (err) {
+                    clearTimeout(timeoutId);
+                    loadingNode.remove();
+                    state.tutorHistory.pop();
+                    const msg = err.name === 'AbortError'
+                        ? 'Время ожидания ответа истекло. Тренажёр работает в обычном режиме.'
+                        : 'ИИ-репетитор сейчас недоступен. Попробуй позже или продолжай тренировку.';
+                    appendChatMsg('model', msg, true);
+                } finally {
+                    state.tutorLoading = false;
+                    el.btnSendChat.disabled = false;
+                    el.chatInput.focus();
+                }
+            }
+
+            // =========================================================
+            // ПРИВЯЗКА СОБЫТИЙ
+            // =========================================================
+            el.levelsGrid.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-level]');
+                if (!btn) return;
+                state.levelId = btn.dataset.level;
+                const lvl = LEVELS.find(l => l.id === state.levelId);
+                if (lvl) state.selectedOps = new Set(lvl.defaultOps);
+                el.opsError.classList.add('hidden');
+                renderSetup();
+            });
+
+            el.opsGrid.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-op]');
+                if (!btn) return;
+                const id = btn.dataset.op;
+                if (state.selectedOps.has(id)) {
+                    state.selectedOps.delete(id);
+                } else {
+                    state.selectedOps.add(id);
+                }
+                el.opsError.classList.add('hidden');
+                renderSetup();
+            });
+
+            el.btnToggleOps.addEventListener('click', () => {
+                if (state.selectedOps.size === OPERATIONS.length) {
+                    state.selectedOps = new Set(['add', 'sub', 'mul', 'div']);
+                } else {
+                    state.selectedOps = new Set(OPERATIONS.map(o => o.id));
+                }
+                el.opsError.classList.add('hidden');
+                renderSetup();
+            });
+
+            el.modesGrid.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-mode]');
+                if (!btn) return;
+                state.modeId = btn.dataset.mode;
+                renderSetup();
+            });
+
+            el.toggleExplain.addEventListener('change', (e) => {
+                state.explainOnError = e.target.checked;
+            });
+
+            el.toggleBlitzPause.addEventListener('change', (e) => {
+                state.pauseBlitzOnExplain = e.target.checked;
+            });
+
+            el.btnStart.addEventListener('click', startSession);
+            el.answerForm.addEventListener('submit', handleAnswerSubmit);
+            el.btnNext.addEventListener('click', proceedFromExplanation);
+            el.btnExitMenu.addEventListener('click', () => {
+                state.isRunning = false;
+                clearTimers();
+                showScreen('start');
+            });
+            el.btnRetry.addEventListener('click', startSession);
+            el.btnToMenu.addEventListener('click', () => showScreen('start'));
+
+            // События ИИ-репетитора
+            el.btnOpenTutor.addEventListener('click', () => openDrawer());
+            el.btnAskAiInline.addEventListener('click', () => {
+                const last = state.mistakes[state.mistakes.length - 1] || null;
+                openDrawer(last);
+            });
+            el.mistakesList.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-ask-mistake]');
+                if (!btn) return;
+                const m = state.mistakes[Number(btn.dataset.askMistake)];
+                if (m) openDrawer(m);
+            });
+            el.btnCloseDrawer.addEventListener('click', closeDrawer);
+            el.drawerBackdrop.addEventListener('click', closeDrawer);
+            el.btnClearContext.addEventListener('click', () => setTutorContext(null));
+            el.btnClearChat.addEventListener('click', () => {
+                state.tutorHistory = [];
+                el.chatMessages.innerHTML = '<div class="msg msg-bot">Чат очищен! Задай новый вопрос.</div>';
+            });
+            el.quickPrompts.addEventListener('click', (e) => {
+                const chip = e.target.closest('[data-prompt]');
+                if (chip) sendTutorMessage(chip.dataset.prompt);
+            });
+            el.chatForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                sendTutorMessage(el.chatInput.value);
+            });
+
+            // Глобальный Enter для перехода после объяснения ошибки
+            document.addEventListener('keydown', (e) => {
+                if (state.drawerOpen || document.activeElement === el.chatInput) return;
+                if (e.key === 'Enter' && state.isRunning && state.waitingForNext) {
+                    e.preventDefault();
+                    proceedFromExplanation();
+                }
+            });
+
+            // Мгновенный рендер стартового экрана
+            renderSetup();
+            showScreen('start');
+        });
+    </script>
+</body>
+</html>

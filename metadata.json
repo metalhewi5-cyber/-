@@ -1,0 +1,6 @@
+{
+  "name": "Тренажёр устного счёта",
+  "description": "Полноценный тренажёр устного счёта с оффлайн-кешем, историей результатов, памяткой приёмов и ИИ-репетитором.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
